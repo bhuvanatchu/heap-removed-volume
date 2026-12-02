@@ -8,14 +8,11 @@ The method takes two handheld smartphone videos of a heap, one **before** and on
 
 ## Contents
 
-| File / folder | Content |
+| File | Content |
 |---|---|
-| `heap_volume_kaggle.ipynb` | **The only notebook you need.** It contains the method, the established methods M1–M4 and the synthetic scenes, and runs on Kaggle |
-| `analysis/` | Scripts that rebuild the tables and figures of the article from the Kaggle outputs |
-| `results/kaggle_outputs/` | The outputs of the Kaggle runs reported in the article (synthetic, rice, sand, field) |
-| `results/tables/` | The combined tables and statistics used in the article |
+| `heap_volume_kaggle.ipynb` | **The only file you need.** It contains the method, the established methods M1–M4 and the synthetic scenes, and runs on Kaggle |
 
-The videos are archived separately (see **Data** below).
+The videos, the Kaggle outputs reported in the article and the scripts that rebuild its tables and figures are archived on Zenodo (see **Data** below).
 
 ## Quick start: run on any two videos of a heap
 
@@ -35,29 +32,23 @@ Optional: if you know the true removed percentage, write it in section 3, e.g. `
 
 ## Reproducing the article
 
-Add the article's video folders (from Zenodo) as Kaggle datasets, keeping their names. With `RUN = 'auto'` the notebook detects which dataset was added; you can also set `RUN` in section 3:
+Unzip the article's video files (from Zenodo) and add the folders as Kaggle datasets, keeping their names. With `RUN = 'auto'` the notebook detects which dataset was added; you can also set `RUN` in section 3:
 
 | `RUN =` | What it runs | Dataset folder(s) | Time |
 |---|---|---|---|
 | `'synthetic'` | 10 rendered scenes with exact volumes, ablations, sensitivity, M1–M4 | none | about 1.5–2 h |
-| `'rice'` | weighed rice heap, 9 pairs, and M1–M4 | `rice-brown` | about 5–7 h |
-| `'sand'` | sand in a brick ring, 9 pairs, and M1–M4 | `wet-sand` | about 5–7 h |
-| `'field'` | yard heap T2–T4 (JCB) and campus heap T1, and M1–M4 | `trail2-correct-data`, `d3-trail3`, `trail4-new`, `dataset-sand` | about 3–4 h |
+| `'rice'` | weighed rice heap, 9 pairs, and M1–M4 | `rice_brown` | about 5–7 h |
+| `'sand'` | sand in a brick ring, 9 pairs, and M1–M4 | `wet_sand` | about 5–7 h |
+| `'field'` | yard heap T2–T4 (JCB) and campus heap T1, and M1–M4 | `trlal2`, `trail3`, `trail4` (campus T1: `trial1`, run as own data) | about 3–4 h |
 | `'own'` | your own videos | any other folder name | about 20–55 min per pair |
 
 Kaggle allows 12 h per session, so run one dataset per session. The output is `<RUN>_outputs.zip`.
 
 ## For reviewers: quick check
 
-1. **No running needed (about 10 s, any computer):** every number in the article is in `results/`. This rebuilds all tables and figures:
-   ```bash
-   pip install numpy pandas scipy matplotlib
-   python analysis/make_tables_figures.py results/kaggle_outputs out
-   python analysis/derived_analyses.py out
-   python analysis/draw_figure1.py
-   ```
-2. **8-minute run, no data needed:** on Kaggle, import the notebook, add no data, set `ONLY = ['S4']` in section 3, and click Run All. Scene S4 (20% removed) should give about 20.0%.
-3. **Any two videos of a heap:** follow the Quick start above.
+1. **8-minute run, no data needed:** on Kaggle, import the notebook, add no data, set `ONLY = ['S4']` in section 3, and click Run All. Scene S4 (20% removed) should give about 20.0%.
+2. **Any two videos of a heap:** follow the Quick start above.
+3. **Reported results:** the Kaggle outputs of every pair and the scripts that rebuild all tables and figures are in the supplementary material of the submission and on Zenodo.
 
 ## Data
 
@@ -65,10 +56,10 @@ The rice, sand and field videos and the reference amount for every stage (`refer
 
 | Series | Folder | Videos | Reference |
 |---|---|---|---|
-| Rice (indoors) | `rice-brown` | full, 1–5 kg removed | weighed |
-| Sand in a brick ring | `wet-sand` | trial1–trial6 (0–5 of 10 buckets removed) | bucket count |
-| Yard heap T2, T3, T4 | `trail2-correct-data`, `d3-trail3`, `trail4-new` | before / after (stages A → B → C) | JCB front-bucket loads |
-| Campus heap T1 | `dataset-sand` | before / after (20 days apart) | visual estimate (cft) |
+| Rice (indoors) | `rice_brown` | full, 1–5 kg removed | weighed |
+| Sand in a brick ring | `wet_sand` | trial1–trial6 (0–5 of 10 buckets removed) | bucket count |
+| Yard heap T2, T3, T4 | `trlal2`, `trail3`, `trail4` | before / after (stages A → B → C) | JCB front-bucket loads |
+| Campus heap T1 | `trial1` | before / after (20 days apart) | visual estimate (cft) |
 
 ## Requirements
 
@@ -76,7 +67,7 @@ Kaggle CPU session (the notebook installs pycolmap 4.2.1 and Open3D 0.20 itself)
 
 ## License
 
-Code: MIT License (see `LICENSE`). Results and data: CC BY 4.0.
+Code: MIT License. Results and data: CC BY 4.0.
 
 ## Citation
 
