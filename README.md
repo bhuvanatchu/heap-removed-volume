@@ -1,74 +1,35 @@
-# Removed-Volume Estimation of Granular Heaps From Two Handheld Videos
+# Dataset: handheld before/after videos of granular heaps
 
-Code and results for the article:
+Videos and reference amounts for the article "Removed-Volume Estimation of Granular Heaps From Two Handheld Videos by Joint Structure-From-Motion" (B. Bhuvanavathi, T. Kamaleshwar, G. R. Kanagachidambaresan; submitted to IEEE Access).
 
-> B. Bhuvanavathi, T. Kamaleshwar and G. R. Kanagachidambaresan, "Removed-Volume Estimation of Granular Heaps From Two Handheld Videos by Joint Structure-From-Motion," submitted to *IEEE Access*.
+DOI: https://doi.org/10.5281/zenodo.24753068
 
-The method takes two handheld smartphone videos of a heap, one **before** and one **after** material is removed, and returns the **percentage of the heap that was removed**. Both videos are reconstructed in **one** structure-from-motion model, so they share one scale and the scale cancels in the ratio. No scale bar, markers or LiDAR are needed.
+Code: https://github.com/bhuvanatchu/heap-removed-volume
 
-## Contents
+## Files
 
-| File | Content |
-|---|---|
-| `heap_volume_kaggle.ipynb` | **The only file you need.** It contains the method, the established methods M1–M4 and the synthetic scenes, and runs on Kaggle |
+| File | Content | Reference |
+|---|---|---|
+| `rice_brown.zip` | weighed rice heap indoors: `full.mov`, `1kg_removed.mov` … `5kg_removed.mov` (10 kg heap) | weighed |
+| `wet_sand.zip` | sand in a brick ring: `trial1.mov` … `trial6.mov` (10 buckets; 0–5 removed) | bucket count |
+| `trial1.zip` | campus heap at a university construction site: `before.mp4`, `after.mp4` (20 days apart) | visual estimate, about 40 of 200 cft |
+| `trlal2.zip` | yard heap, stage A → B: `before.mp4`, `after.mp4` | 1 of 5 JCB front-bucket loads (20%) |
+| `trail3.zip` | yard heap, stage B → C: `before.mp4`, `after.mp4` | 1 of 4 loads (25%) |
+| `trail4.zip` | yard heap, stage A → C: `before.mp4`, `after.mp4` | 2 of 5 loads (40%) |
 
-The videos, the Kaggle outputs reported in the article and the scripts that rebuild its tables and figures are archived on Zenodo (see **Data** below).
+`reference_amounts.csv` gives, for every video, the reference amount, the true removed percentage from the first video of the folder, the recording time (UTC), the length, the number of frames and the resolution. All videos were filmed with a handheld smartphone, walking one circle around the heap.
 
-## Quick start: run on any two videos of a heap
+## Using the videos with the notebook
 
-1. Put the two videos in one folder with any name, for example `site/before.mp4` and `site/after.mp4`, and upload the folder to Kaggle as a dataset.
-2. On Kaggle: **File → Import notebook** → `heap_volume_kaggle.ipynb`.
-3. Right-hand panel: Accelerator **None (CPU)**, Internet **On**, **Add Input** → your dataset.
-4. **Save Version → Save & Run All (Commit)**. Nothing needs to be changed: the notebook finds the videos itself (`RUN = 'auto'`).
-5. After about 20–55 min, download `own_outputs.zip` from the **Output** tab. It contains the removed percentage, the figures (point labels, change map) and the comparison with M1–M4.
+The notebook `heap_volume_kaggle.ipynb` (GitHub link above) runs on Kaggle:
 
-Optional: if you know the true removed percentage, write it in section 3, e.g. `OWN_PAIR_TRUTH_PCT = {'site': 20}`, and the error is reported as well.
+1. Unzip a file and upload the folder to Kaggle as a dataset (keep the folder name).
+2. Import the notebook, add the dataset, and click **Run All**. The notebook recognizes `rice_brown`, `wet_sand`, `trlal2`, `trail3` and `trail4` and uses the reference values above. `trial1` (campus heap) is run as your own data; to see its error, set `OWN_PAIR_TRUTH_PCT = {'trial1': 20}` in section 3.
 
-**File names:** one file name should contain `before` (e.g. `before.mp4`, `heap_before.mov`). Numbered files (`trial1.mp4`, `trial2.mp4`, …) also work; then all stages are paired in order. Several folders, each with a before and an after video, are run as separate pairs.
+**Any two videos make one pair.** You can also take any two videos of the same heap, for example two stages of the rice series, put them in a new folder and rename them `before.mp4` (or `.mov`) and `after.mp4`. The notebook then treats the folder as one before/after pair and reports the removed percentage. To get the error as well, write the true removed percentage in section 3 of the notebook, e.g. `OWN_PAIR_TRUTH_PCT = {'my-pair': 20}`.
 
-**Quality check:** at the end the notebook prints a verdict for every pair (`OK`, `CHECK` or `UNRELIABLE`, saved in `quality_check.csv`). `UNRELIABLE` means the videos do not meet the capture conditions (e.g. the surroundings changed, too few points are seen in both videos, or the wrong group was selected as the heap); do not use that percentage and re-film the pair.
+`code_and_data_supplement.zip` holds the Kaggle outputs of every pair reported in the article and the scripts that rebuild its tables and figures.
 
-**For good results:** walk one full circle around the heap at a roughly constant distance, keep the heap in the middle of the picture, keep the surroundings unchanged and nothing touching the heap, and film both videos close in time.
-
-## Reproducing the article
-
-Unzip the article's video files (from Zenodo) and add the folders as Kaggle datasets, keeping their names. With `RUN = 'auto'` the notebook detects which dataset was added; you can also set `RUN` in section 3:
-
-| `RUN =` | What it runs | Dataset folder(s) | Time |
-|---|---|---|---|
-| `'synthetic'` | 10 rendered scenes with exact volumes, ablations, sensitivity, M1–M4 | none | about 1.5–2 h |
-| `'rice'` | weighed rice heap, 9 pairs, and M1–M4 | `rice_brown` | about 5–7 h |
-| `'sand'` | sand in a brick ring, 9 pairs, and M1–M4 | `wet_sand` | about 5–7 h |
-| `'field'` | yard heap T2–T4 (JCB) and campus heap T1, and M1–M4 | `trlal2`, `trail3`, `trail4` (campus T1: `trial1`, run as own data) | about 3–4 h |
-| `'own'` | your own videos | any other folder name | about 20–55 min per pair |
-
-Kaggle allows 12 h per session, so run one dataset per session. The output is `<RUN>_outputs.zip`.
-
-## For reviewers: quick check
-
-1. **8-minute run, no data needed:** on Kaggle, import the notebook, add no data, set `ONLY = ['S4']` in section 3, and click Run All. Scene S4 (20% removed) should give about 20.0%.
-2. **Any two videos of a heap:** follow the Quick start above.
-3. **Reported results:** the Kaggle outputs of every pair and the scripts that rebuild all tables and figures are in the supplementary material of the submission and on Zenodo.
-
-## Data
-
-The rice, sand and field videos and the reference amount for every stage (`reference_amounts.csv`) are archived on Zenodo: **[DOI to be added]**.
-
-| Series | Folder | Videos | Reference |
-|---|---|---|---|
-| Rice (indoors) | `rice_brown` | full, 1–5 kg removed | weighed |
-| Sand in a brick ring | `wet_sand` | trial1–trial6 (0–5 of 10 buckets removed) | bucket count |
-| Yard heap T2, T3, T4 | `trlal2`, `trail3`, `trail4` | before / after (stages A → B → C) | JCB front-bucket loads |
-| Campus heap T1 | `trial1` | before / after (20 days apart) | visual estimate (cft) |
-
-## Requirements
-
-Kaggle CPU session (the notebook installs pycolmap 4.2.1 and Open3D 0.20 itself). To run elsewhere: Python 3.10+, pycolmap 4.2.1, Open3D 0.20, NumPy, SciPy, scikit-learn, OpenCV, pandas, matplotlib.
 
 ## License
-
-Code: MIT License. Results and data: CC BY 4.0.
-
-## Citation
-
-If you use this code, please cite the article above (citation details will be added after publication).
+CC BY 4.0
