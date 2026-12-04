@@ -11,6 +11,7 @@ The method takes two handheld smartphone videos of a heap, one **before** and on
 | File | Content |
 |---|---|
 | `heap_volume_kaggle.ipynb` | **The only file you need.** It contains the method, the established methods M1–M4 and the synthetic scenes, and runs on Kaggle |
+| `heap_volume_review_diagnostics.ipynb` | Optional: the same notebook with extra diagnostics added for the review (yard pairs T2–T4 with a heap-centered footprint and a larger heap search radius; common points on lowered surface; ICP fitness and RMSE of M1). Add the yard or the rice datasets. The frozen estimates are unchanged |
 
 The videos, the Kaggle outputs reported in the article and the scripts that rebuild its tables and figures are archived on Zenodo (see **Data** below).
 
