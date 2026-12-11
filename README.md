@@ -13,6 +13,8 @@ The method takes two handheld smartphone videos of a heap, one **before** and on
 | `heap_volume_kaggle.ipynb` | **The only file you need.** It contains the method, the established methods M1–M4 and the synthetic scenes, and runs on Kaggle |
 | `heap_volume_review_diagnostics.ipynb` | Optional: the same notebook with extra diagnostics added for the review (yard pairs T2–T4 with a heap-centered footprint and a larger heap search radius; common points on lowered surface; ICP fitness and RMSE of M1). Add the yard or the rice datasets. The frozen estimates are unchanged |
 
+**Note on numbering.** The table and figure numbers printed by the notebooks refer to an earlier draft of the article. The notebooks are kept exactly as they were run. In the article, the notebook's "Table 4" (rice, container-count reference) is Table 6, "Table 7, Figure 11" (comparison with established methods) is Table 9 and Fig. 9, "Table 8 rows" (rice accuracy) is part of Table 11, and "Table 9 rows" (chain consistency) is part of Table 12.
+
 The videos, the Kaggle outputs reported in the article and the scripts that rebuild its tables and figures are archived on Zenodo (see **Data** below).
 
 ## Quick start: run on any two videos of a heap
@@ -42,7 +44,7 @@ Unzip the article's video files (from Zenodo) and add the folders as Kaggle data
 | `'synthetic'` | 10 rendered scenes with exact volumes, ablations, sensitivity, M1–M4 | none | about 1.5–2 h |
 | `'rice'` | rice heap (container-measured removals), 9 pairs, and M1–M4 | `rice_brown` | about 5–7 h |
 | `'sand'` | sand in a brick ring, 9 pairs, and M1–M4 | `wet_sand` | about 5–7 h |
-| `'field'` | yard heap T2–T4 (JCB) and campus heap T1, and M1–M4 | `trlal2`, `trail3`, `trail4` (campus T1: `trial1`, run as own data) | about 3–4 h |
+| `'field'` | yard heap T2–T4 (loader) and campus heap T1, and M1–M4 | `trlal2`, `trail3`, `trail4` (campus T1: `trial1`, run as own data) | about 3–4 h |
 | `'own'` | your own videos | any other folder name | about 20–55 min per pair |
 
 Kaggle allows 12 h per session, so run one dataset per session. The output is `<RUN>_outputs.zip`.
@@ -61,7 +63,7 @@ The rice, sand and field videos and the reference amount for every stage (`refer
 |---|---|---|---|
 | Rice (indoors) | `rice_brown` | full, 1–5 kg removed | container count (0.25 kg per fill, calibrated by weighing 1 kg) |
 | Sand in a brick ring | `wet_sand` | trial1–trial6 (0–5 of 10 buckets removed) | bucket count |
-| Yard heap T2, T3, T4 | `trlal2`, `trail3`, `trail4` | before / after (stages A → B → C) | JCB front-bucket loads |
+| Yard heap T2, T3, T4 | `trlal2`, `trail3`, `trail4` | before / after (stages A → B → C) | loader front-bucket loads |
 | Campus heap T1 | `trial1` | before / after (20 days apart) | visual estimate (cft) |
 | Blind field heap (filmed after the method was frozen) | `scale-sand` | before / after (2 of 20 heaped pans removed) | pan count: 10% |
 
