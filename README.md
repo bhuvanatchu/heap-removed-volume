@@ -2,7 +2,7 @@
 
 Code and results for the article:
 
-> B. Bhuvanavathi, T. Kamaleshwar and G. R. Kanagachidambaresan, "Removed-Volume Estimation of Granular Heaps From Two Handheld Videos by Joint Structure-From-Motion," submitted to *IEEE Access*.
+> B. Bhuvanavathi, T. Kamaleshwar and G. R. Kanagachidambaresan, "Removed-Volume Estimation of Granular Heaps From Two Handheld Videos by Joint Structure-From-Motion," manuscript under review.
 
 The method takes two handheld smartphone videos of a heap, one **before** and one **after** material is removed, and returns the **percentage of the heap that was removed**. Both videos are reconstructed in **one** structure-from-motion model, so they share one scale and the scale cancels in the ratio. No scale bar, markers or LiDAR are needed.
 
