@@ -2,7 +2,7 @@
 
 Code and results for the article:
 
-> B. Bhuvanavathi, T. Kamaleshwar and G. R. Kanagachidambaresan, "Removed-Volume Estimation of Granular Heaps From Two Handheld Videos by Joint Structure-From-Motion," manuscript under review.
+> Boopathi Bhuvanavathi, Thangavelu Kamaleshwar and Ramasubramanian Kanagachidambaresan, "Removed-Volume Estimation of Granular Heaps from Two Handheld Videos by Joint Structure-from-Motion: A Proof of Concept," manuscript under review.
 
 The method takes two handheld smartphone videos of a heap, one **before** and one **after** material is removed, and returns the **percentage of the heap that was removed**. Both videos are reconstructed in **one** structure-from-motion model, so they share one scale and the scale cancels in the ratio. No scale bar, markers or LiDAR are needed.
 
@@ -13,7 +13,7 @@ The method takes two handheld smartphone videos of a heap, one **before** and on
 | `heap_volume_kaggle.ipynb` | **The only file you need.** It contains the method, the established methods M1–M4 and the synthetic scenes, and runs on Kaggle |
 | `heap_volume_review_diagnostics.ipynb` | Optional: the same notebook with extra diagnostics added for the review (yard pairs T2–T4 with a heap-centered footprint and a larger heap search radius; common points on lowered surface; ICP fitness and RMSE of M1). Add the yard or the rice datasets. The frozen estimates are unchanged |
 
-**Note on numbering.** The table and figure numbers printed by the notebooks refer to an earlier draft of the article. The notebooks are kept exactly as they were run. In the article, the notebook's "Table 4" (rice, container-count reference) is Table 6, "Table 7, Figure 11" (comparison with established methods) is Table 9 and Fig. 9, "Table 8 rows" (rice accuracy) is part of Table 11, and "Table 9 rows" (chain consistency) is part of Table 12.
+**Note on numbering.** The table and figure numbers printed by the notebooks refer to an earlier draft of the article. The notebooks are kept exactly as they were run. In the article, the notebook's "Table 4" (rice, container-count reference) is Table 6, "Table 7, Figure 11" (comparison with established methods) is Table 9 and Figure 9, "Table 8 rows" (rice accuracy) is part of Table 11, and "Table 9 rows" (chain consistency) is part of Table 12.
 
 The videos, the Kaggle outputs reported in the article and the scripts that rebuild its tables and figures are archived on Zenodo (see **Data** below).
 
@@ -53,7 +53,7 @@ Kaggle allows 12 h per session, so run one dataset per session. The output is `<
 
 1. **8-minute run, no data needed:** on Kaggle, import the notebook, add no data, set `ONLY = ['S4']` in section 3, and click Run All. Scene S4 (20% removed) should give about 20.0%.
 2. **Any two videos of a heap:** follow the Quick start above.
-3. **Reported results:** the Kaggle outputs of every pair and the scripts that rebuild all tables and figures are in the supplementary material of the submission and on Zenodo.
+3. **Reported results:** the Kaggle outputs of every pair and the scripts that rebuild all tables and figures are on Zenodo.
 
 ## Data
 
